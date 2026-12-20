@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Build folders
+dist/
+build/
+
+# ZIP files
+*.zip
+*.rar
+
+# Logs
+*.log
+npm-debug.log*
+
+# Vercel
+.vercel/
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Editor settings
+.vscode/
+.idea/
+
+# Test coverage
+coverage/

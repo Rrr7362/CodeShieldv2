@@ -1,0 +1,246 @@
+.recent-chats {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 10px;
+}
+
+.recent-chats-heading {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 3px;
+  margin-bottom: 2px;
+}
+
+.recent-chats-heading b {
+  color: #dce6ef;
+  font-size: 14px;
+}
+
+.recent-chats-heading span {
+  color: #7e8d9d;
+  font-size: 12px;
+}
+
+.recent-chat-item {
+  min-width: 0;
+  display: flex;
+  align-items: stretch;
+  border: 1px solid #2a3948;
+  border-radius: 9px;
+  background: #111923;
+}
+
+.recent-chat-item:hover {
+  border-color: #43a986;
+  background: #14221f;
+}
+
+.recent-chat-open {
+  min-width: 0;
+  flex: 1;
+  display: grid;
+  align-content: center;
+  gap: 5px;
+  padding: 12px 14px;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  color: #d8e3ed;
+  text-align: left;
+  cursor: pointer;
+}
+
+.recent-chat-open:disabled,
+.recent-chat-delete:disabled {
+  opacity: .55;
+  cursor: wait;
+}
+
+.recent-chat-open span,
+.recent-chat-open small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.recent-chat-open span {
+  font-size: 13px;
+}
+
+.recent-chat-open small {
+  color: #7e968c;
+  font: 10px ui-monospace, monospace;
+}
+
+.recent-chat-delete {
+  align-self: center;
+  flex: none;
+  margin: 6px;
+  padding: 7px 9px;
+  border: 1px solid #5d3a42;
+  border-radius: 6px;
+  background: #21171b;
+  color: #e9a7af;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.recent-chat-delete:hover:not(:disabled),
+.active-chat-delete:hover:not(:disabled) {
+  border-color: #b56570;
+  background: #351f25;
+  color: #ffd8dc;
+}
+
+.index-library {
+  display: grid;
+  gap: 12px;
+  margin-top: 2px;
+}
+
+.index-library-heading {
+  display: grid;
+  gap: 3px;
+}
+
+.index-library-heading b {
+  color: #dce6ef;
+  font-size: 14px;
+}
+
+.index-library-heading span,
+.library-empty {
+  color: #7e8d9d;
+  font-size: 12px;
+}
+
+.library-empty {
+  padding: 20px;
+  border: 1px dashed #2a3948;
+  border-radius: 9px;
+  text-align: center;
+}
+
+.repository-index-list {
+  display: grid;
+  gap: 9px;
+}
+
+.repository-index-card {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 13px 14px;
+  border: 1px solid #293746;
+  border-radius: 9px;
+  background: #111923;
+}
+
+.repository-index-info {
+  min-width: 0;
+  display: grid;
+  gap: 5px;
+}
+
+.repository-index-title {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.repository-index-title b {
+  overflow: hidden;
+  color: #dce6ef;
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.index-status {
+  flex: none;
+  padding: 3px 7px;
+  border: 1px solid #344252;
+  border-radius: 99px;
+  color: #aab7c5;
+  font-size: 10px;
+  text-transform: capitalize;
+}
+
+.index-status.ready { border-color: #2b6656; color: #75dfba; }
+.index-status.failed { border-color: #75424a; color: #ffb5bd; }
+.index-status.queued,
+.index-status.discovering,
+.index-status.chunking,
+.index-status.embedding { border-color: #6b5934; color: #f3bd58; }
+
+.repository-index-info p {
+  color: #a4b2c2;
+  font-size: 12px;
+}
+
+.repository-index-info small {
+  color: #738397;
+  font: 10px ui-monospace, monospace;
+}
+
+.repository-index-actions {
+  flex: none;
+  display: flex;
+  gap: 7px;
+}
+
+.repository-index-actions button {
+  min-height: 34px;
+  padding: 0 10px;
+  border: 1px solid #344252;
+  border-radius: 6px;
+  background: #17222d;
+  color: #cbd7e2;
+  font-size: 11px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.repository-index-actions .index-open-chat {
+  border-color: #2b6656;
+  background: #102922;
+  color: #75dfba;
+}
+
+.repository-index-actions .index-delete {
+  border-color: #5d3a42;
+  background: #21171b;
+  color: #e9a7af;
+}
+
+.repository-index-actions button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+.repository-index-actions .index-open-chat:hover:not(:disabled) {
+  background: #173a30;
+}
+
+.repository-index-actions .index-delete:hover:not(:disabled) {
+  border-color: #b56570;
+  background: #351f25;
+  color: #ffd8dc;
+}
+
+@media (max-width: 650px) {
+  .repository-index-card {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .repository-index-actions {
+    width: 100%;
+  }
+
+  .repository-index-actions button {
+    flex: 1;
+  }
+}
